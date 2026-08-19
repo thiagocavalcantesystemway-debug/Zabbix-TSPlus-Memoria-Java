@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>5.0</version>
+    <date>2026-08-19T18:00:00Z</date>
+    <groups>
+        <group>
+            <name>Templates/Applications</name>
+        </group>
+    </groups>
+    <templates>
+        <template>
+            <template>Template App TSplus HTML5 Memory</template>
+            <name>Template App TSplus HTML5 Memory</name>
+            <description>Monitora o consumo de memoria Java do servidor HTML5 do TSplus via UserParameter (Get-TSplusMem.ps1). Alerta quando a memoria livre fica abaixo de 10% do total.</description>
+            <groups>
+                <group>
+                    <name>Templates/Applications</name>
+                </group>
+            </groups>
+            <applications>
+                <application>
+                    <name>TSplus HTML5</name>
+                </application>
+            </applications>
+            <items>
+                <item>
+                    <name>TSplus HTML5 - Memoria Total</name>
+                    <key>tsplus.mem[total]</key>
+                    <delay>1m</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <units>MB</units>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>TSplus HTML5</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>TSplus HTML5 - Memoria Livre</name>
+                    <key>tsplus.mem[free]</key>
+                    <delay>1m</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <units>MB</units>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>TSplus HTML5</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>TSplus HTML5 - Memoria Alocada</name>
+                    <key>tsplus.mem[allocated]</key>
+                    <delay>1m</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <units>MB</units>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>TSplus HTML5</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>TSplus HTML5 - Percentual de Memoria Livre</name>
+                    <key>tsplus.mem[percentfree]</key>
+                    <delay>1m</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <units>%</units>
+                    <value_type>FLOAT</value_type>
+                    <applications>
+                        <application>
+                            <name>TSplus HTML5</name>
+                        </application>
+                    </applications>
+                    <triggers>
+                        <trigger>
+                            <expression>{Template App TSplus HTML5 Memory:tsplus.mem[percentfree].last()}&lt;10 and {Template App TSplus HTML5 Memory:tsplus.mem[percentfree].last()}&gt;=0</expression>
+                            <name>TSplus HTML5: memoria livre abaixo de 10% em {HOST.NAME}</name>
+                            <priority>HIGH</priority>
+                            <description>A memoria Java livre (PresumableFreeMemory) do servidor HTML5 do TSplus esta abaixo de 10% do total. Considere reiniciar o servico HTML5 ou aumentar o heap.</description>
+                        </trigger>
+                        <trigger>
+                            <expression>{Template App TSplus HTML5 Memory:tsplus.mem[percentfree].last()}=-1 or {Template App TSplus HTML5 Memory:tsplus.mem[percentfree].nodata(5m)}=1</expression>
+                            <name>TSplus HTML5: falha ao coletar dados de memoria em {HOST.NAME}</name>
+                            <priority>WARNING</priority>
+                            <description>O script retornou -1 (URL inacessivel ou parse falhou) ou nao ha dados ha 5 minutos. Verifique a URL de diagnostico do HTML5 e o servico do TSplus.</description>
+                        </trigger>
+                    </triggers>
+                </item>
+            </items>
+        </template>
+    </templates>
+    <graphs>
+        <graph>
+            <name>TSplus HTML5 - Uso de Memoria</name>
+            <ymin_type_1>FIXED</ymin_type_1>
+            <graph_items>
+                <graph_item>
+                    <color>1A7C11</color>
+                    <item>
+                        <host>Template App TSplus HTML5 Memory</host>
+                        <key>tsplus.mem[total]</key>
+                    </item>
+                </graph_item>
+                <graph_item>
+                    <sortorder>1</sortorder>
+                    <color>2774A4</color>
+                    <item>
+                        <host>Template App TSplus HTML5 Memory</host>
+                        <key>tsplus.mem[free]</key>
+                    </item>
+                </graph_item>
+                <graph_item>
+                    <sortorder>2</sortorder>
+                    <color>F63100</color>
+                    <item>
+                        <host>Template App TSplus HTML5 Memory</host>
+                        <key>tsplus.mem[allocated]</key>
+                    </item>
+                </graph_item>
+            </graph_items>
+        </graph>
+    </graphs>
+</zabbix_export>
